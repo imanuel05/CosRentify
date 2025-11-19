@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosRentify - Rental Kostum Cosplay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@800&family=Inter:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kuromi-black: #2A2A2A;
+            --soft-lilac: #C3A4FF;
+            --pastel-pink: #FFB1CE;
+            --moon-white: #F8F8FA;
+            --shadow-purple: #5C4A84;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--kuromi-black);
+            color: var(--moon-white);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 800;
+            color: var(--soft-lilac);
+        }
+        
+        .app-container {
+            max-width: 100%;
+            min-height: 100vh;
+            background: var(--kuromi-black);
+        }
+        
+        /* Navbar Top */
+        .navbar-top {
+            background: var(--kuromi-black);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(195, 164, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 24px;
+            color: var(--soft-lilac);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo i {
+            color: var(--pastel-pink);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--kuromi-black);
+            border-top: 1px solid rgba(195, 164, 255, 0.2);
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 20px 20px 0 0;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(195, 164, 255, 0.1);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 8px 20px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .nav-item i {
+            font-size: 22px;
+            color: #8B8B8B;
+            transition: all 0.15s;
+        }
+        
+        .nav-item span {
+            font-size: 11px;
+            color: #8B8B8B;
+            transition: all 0.15s;
+        }
+        
+        .nav-item.active i,
+        .nav-item.active span {
+            color: var(--soft-lilac);
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            width: 6px;
+            height: 6px;
+            background: var(--soft-lilac);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--soft-lilac);
+        }
+        
+        .nav-item:active {
+            transform: scale(1.1);
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Search Bar */
+        .search-container {
+            padding: 20px;
+        }
+        
+        .search-bar {
+            position: relative;
+            width: 100%;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 14px 50px 14px 50px;
+            border-radius: 50px;
+            border: 1px solid rgba(195, 164, 255, 0.3);
+            background: var(--moon-white);
+            color: var(--kuromi-black);
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--soft-lilac);
+            border-color: var(--soft-lilac);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--soft-lilac);
+            font-size: 18px;
+        }
+        
+        .filter-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--soft-lilac);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: var(--kuromi-black);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .filter-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        /* Category Pills */
+        .categories {
+            padding: 0 20px 20px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category-pill {
+            padding: 10px 20px;
+            background: rgba(195, 164, 255, 0.1);
+            border: 1px solid var(--soft-lilac);
+            border-radius: 50px;
+            color: var(--soft-lilac);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 14px;
+        }
+        
+        .category-pill.active {
+            background: var(--soft-lilac);
+            color: var(--kuromi-black);
+        }
+        
+        .category-pill:active {
+            transform: scale(0.95);
+        }
+        
+        /* Costume Cards */
+        .costumes-grid {
+            padding: 0 20px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        
+        .costume-card {
+            background: var(--moon-white);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .costume-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(195, 164, 255, 0.3);
+        }
+        
+        .costume-card:active {
+            transform: translateY(-1px);
+        }
+        
+        .costume-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: #E8E8E8;
+        }
+        
+        .costume-info {
+            padding: 12px;
+        }
+        
+        .costume-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--kuromi-black);
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .costume-character {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .costume-price {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--shadow-purple);
+        }
+        
+        .costume-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .badge-available {
+            background: var(--soft-lilac);
+            color: var(--kuromi-black);
+        }
+        
+        .badge-unavailable {
+            background: var(--pastel-pink);
+            color: white;
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .wishlist-btn i {
+            color: var(--pastel-pink);
+            font-size: 16px;
+        }
+        
+        .wishlist-btn.active i {
+            color: var(--pastel-pink);
+            animation: heartPop 0.3s ease;
+        }
+        
+        @keyframes heartPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--soft-lilac);
+            color: var(--kuromi-black);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.15s;
+            width: 100%;
+        }
+        
+        .btn-primary-custom:hover {
+            background: #D4B5FF;
+        }
+        
+        .btn-primary-custom:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-secondary-custom {
+            background: transparent;
+            color: var(--soft-lilac);
+            border: 2px solid var(--soft-lilac);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.15s;
+            width: 100%;
+        }
+        
+        .btn-secondary-custom:active {
+            transform: scale(0.95);
+        }
+        
+        /* Forms */
+        .form-container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--soft-lilac);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-control-custom {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(195, 164, 255, 0.3);
+            background: var(--moon-white);
+            color: var(--kuromi-black);
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            outline: none;
+            border-color: var(--soft-lilac);
+            box-shadow: 0 0 0 3px rgba(195, 164, 255, 0.2);
+        }
+        
+        textarea.form-control-custom {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .error-message {
+            color: var(--pastel-pink);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: shake 0.3s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        /* Upload Photo */
+        .upload-container {
+            border: 2px dashed var(--soft-lilac);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(195, 164, 255, 0.05);
+        }
+        
+        .upload-container:hover {
+            background: rgba(195, 164, 255, 0.1);
+            border-color: #D4B5FF;
+        }
+        
+        .upload-container i {
+            font-size: 48px;
+            color: var(--soft-lilac);
+            margin-bottom: 12px;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-item .remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(255, 177, 206, 0.9);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--soft-lilac);
+            color: var(--kuromi-black);
+            padding: 16px 24px;
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(195, 164, 255, 0.4);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* Auth Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-box {
+            background: rgba(195, 164, 255, 0.05);
+            border: 1px solid rgba(195, 164, 255, 0.2);
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 420px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+        
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .auth-logo i {
+            font-size: 64px;
+            color: var(--soft-lilac);
+            margin-bottom: 12px;
+        }
+        
+        .auth-logo h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .auth-logo p {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(195, 164, 255, 0.3);
+            background: transparent;
+            color: var(--soft-lilac);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .social-btn:hover {
+            background: rgba(195, 164, 255, 0.1);
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 24px 0;
+            color: #999;
+            position: relative;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: rgba(195, 164, 255, 0.2);
+        }
+        
+        .divider::before {
+            left: 0;
+        }
+        
+        .divider::after {
+            right: 0;
+        }
+        
+        /* Profile Page */
+        .profile-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(195, 164, 255, 0.05);
+            border-bottom: 1px solid rgba(195, 164, 255, 0.2);
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            background: var(--soft-lilac);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--kuromi-black);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .profile-email {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .profile-menu {
+            padding: 20px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: rgba(195, 164, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .menu-item:active {
+            transform: scale(0.98);
+            background: rgba(195, 164, 255, 0.1);
+        }
+        
+        .menu-item-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .menu-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--soft-lilac);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--kuromi-black);
+        }
+        
+        .menu-item-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: var(--moon-white);
+        }
+        
+        .menu-item-text p {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+        
+        /* Detail Page */
+        .detail-page {
+            background: var(--kuromi-black);
+            min-height: 100vh;
+        }
+        
+        .detail-header {
+            position: relative;
+            height: 400px;
+            background: #1a1a1a;
+        }
+        
+        .detail-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .detail-content {
+            padding: 24px 20px;
+        }
+        
+        .detail-title {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .detail-character {
+            color: #999;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .detail-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--soft-lilac);
+            margin-bottom: 24px;
+        }
+        
+        .detail-section {
+            margin-bottom: 32px;
+        }
+        
+        .detail-section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--soft-lilac);
+        }
+        
+        .detail-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 2px solid rgba(195, 164, 255, 0.3);
+            background: transparent;
+            color: var(--soft-lilac);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-weight: 600;
+        }
+        
+        .size-option.selected {
+            background: var(--soft-lilac);
+            color: var(--kuromi-black);
+            border-color: var(--soft-lilac);
+        }
+        
+        .size-option:active {
+            transform: scale(0.95);
+        }
+        
+        .detail-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 20px;
+            background: var(--kuromi-black);
+            border-top: 1px solid rgba(195, 164, 255, 0.2);
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--kuromi-black);
+            border: 1px solid rgba(195, 164, 255, 0.3);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.3s ease;
+        }
+        
+        @keyframes modalPop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        
+        .modal-text {
+            color: #999;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .costumes-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .bottom-nav {
+                max-width: 600px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-radius: 20px;
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .app-container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- Toast Notification -->
+        <div class="toast-notification" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastText">Notifikasi</span>
+        </div>
+        
+        <!-- Auth Page (Login) -->
+        <div class="page active" id="authPage">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <div class="auth-logo">
+                        <i class="fas fa-mask"></i>
+                        <h2>CosRentify</h2>
+                        <p>Rental Kostum Cosplay Terbaik</p>
+                    </div>
+                    
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control-custom" id="loginEmail" placeholder="nama@email.com" required>
+                            <div class="error-message" id="emailError">Format email tidak valid</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control-custom" id="loginPassword" placeholder="••••••••" required>
+                            <div class="error-message" id="passwordError">Email atau password salah</div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary-custom">Masuk</button>
+                        
+                        <div class="text-center mt-3">
+                            <a href="#" style="color: var(--soft-lilac); font-size: 14px;">Lupa password?</a>
+                        </div>
+                        
+                        <div class="divider">atau</div>
+                        
+                        <div class="social-login">
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mt-4" style="color: #999;">
+                            Belum punya akun? <a href="#" style="color: var(--soft-lilac);" onclick="showToast('Fitur register segera hadir!')">Daftar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Home Page -->
+        <div class="page" id="homePage">
+            <div class="navbar-top">
+                <a href="#" class="logo">
+                    <i class="fas fa-mask"></i>
+                    CosRentify
+                </a>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari kostum, karakter, kategori..." id="searchInput">
+                    <button class="filter-btn" onclick="showToast('Filter kostum')">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="categories">
+                <div class="category-pill active" onclick="filterCategory('all')">Semua</div>
+                <div class="category-pill" onclick="filterCategory('anime')">Anime</div>
+                <div class="category-pill" onclick="filterCategory('game')">Game</div>
+                <div class="category-pill" onclick="filterCategory('fantasy')">Fantasi</div>
+                <div class="category-pill" onclick="filterCategory('superhero')">Superhero</div>
+            </div>
+            
+            <div class="costumes-grid" id="costumesGrid">
+                <!-- Costumes will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Search Page -->
+        <div class="page" id="searchPage">
+            <div class="navbar-top">
+                <h2 style="color: var(--soft-lilac); font-size: 20px;">
+                    <i class="fas fa-search"></i> Pencarian
+                </h2>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari kostum..." id="searchInput2">
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <h3 style="color: var(--soft-lilac); margin-bottom: 20px;">Filter & Urutan</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <select class="form-control-custom">
+                        <option>Semua Kategori</option>
+                        <option>Anime</option>
+                        <option>Game</option>
+                        <option>Fantasi</option>
+                        <option>Superhero</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ukuran</label>
+                    <select class="form-control-custom">
+                        <option>Semua Ukuran</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Harga Maksimal</label>
+                    <input type="number" class="form-control-custom" placeholder="Rp 0">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Urutkan</label>
+                    <select class="form-control-custom">
+                        <option>Terbaru</option>
+                        <option>Termurah</option>
+                        <option>Termahal</option>
+                        <option>Terfavorit</option>
+                    </select>
+                </div>
+                
+                <button class="btn-primary-custom" onclick="showToast('Filter diterapkan!')">Terapkan Filter</button>
+            </div>
+        </div>
+        
+        <!-- Wishlist Page -->
+        <div class="page" id="wishlistPage">
+            <div class="navbar-top">
+                <h2 style="color: var(--soft-lilac); font-size: 20px;">
+                    <i class="fas fa-heart"></i> Wishlist
+                </h2>
+            </div>
+            
+            <div class="costumes-grid" id="wishlistGrid">
+                <!-- Wishlist items will be loaded here -->
+            </div>
+            
+            <div style="text-align: center; padding: 40px 20px; color: #999;" id="emptyWishlist">
+                <i class="fas fa-heart" style="font-size: 64px; color: var(--pastel-pink); margin-bottom: 16px;"></i>
+                <p>Belum ada kostum favorit</p>
+                <p style="font-size: 14px;">Tambahkan kostum ke wishlist untuk menyimpannya</p>
+            </div>
+        </div>
+        
+        <!-- Profile Page -->
+        <div class="page" id="profilePage">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="profile-name">Guest User</h3>
+                <p class="profile-email">guest@cosrentify.com</p>
+            </div>
+            
+            <div class="profile-menu">
+                <div class="menu-item" onclick="showToast('Fitur kelola kostum')">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4>Kelola Kostum</h4>
+                            <p>Tambah, edit, hapus kostum</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showToast('Fitur riwayat penyewaan')">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4>Riwayat Penyewaan</h4>
+                            <p>Lihat pesanan sebelumnya</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showToast('Fitur pesanan aktif')">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4>Pesanan Aktif</h4>
+                            <p>Lihat status pesanan</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+                
+                <div class="menu-item" onclick="navigateTo('addCostumePage')">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4>Tambah Kostum</h4>
+                            <p>Upload kostum baru</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showToast('Fitur chat customer service')">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4>Customer Service</h4>
+                            <p>Hubungi kami</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showToast('Fitur pengaturan')">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4>Pengaturan</h4>
+                            <p>Kelola akun & preferensi</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+                
+                <div class="menu-item" onclick="showLogoutModal()" style="margin-top: 20px;">
+                    <div class="menu-item-content">
+                        <div class="menu-item-icon" style="background: var(--pastel-pink);">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </div>
+                        <div class="menu-item-text">
+                            <h4 style="color: var(--pastel-pink);">Keluar</h4>
+                            <p>Logout dari akun</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: #666;"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Costume Page -->
+        <div class="page" id="addCostumePage">
+            <div class="navbar-top" style="display: flex; align-items: center; gap: 12px;">
+                <button class="back-btn" style="position: static; background: transparent; color: var(--soft-lilac);" onclick="navigateTo('profilePage')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 style="color: var(--soft-lilac); font-size: 20px; margin: 0;">Tambah Kostum</h2>
+            </div>
+            
+            <div class="form-container" style="padding-bottom: 40px;">
+                <form id="addCostumeForm">
+                    <div class="form-group">
+                        <label class="form-label">Nama Kostum *</label>
+                        <input type="text" class="form-control-custom" id="costumeName" placeholder="Contoh: Kostum Naruto Shippuden" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nama Karakter (Opsional)</label>
+                        <input type="text" class="form-control-custom" id="costumeCharacter" placeholder="Contoh: Naruto Uzumaki">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Kategori *</label>
+                        <select class="form-control-custom" id="costumeCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="anime">Anime</option>
+                            <option value="game">Game</option>
+                            <option value="fantasy">Fantasi</option>
+                            <option value="superhero">Superhero</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Ukuran *</label>
+                        <select class="form-control-custom" id="costumeSize" required>
+                            <option value="">Pilih Ukuran</option>
+                            <option value="S">S (Small)</option>
+                            <option value="M">M (Medium)</option>
+                            <option value="L">L (Large)</option>
+                            <option value="XL">XL (Extra Large)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Harga Sewa (per hari) *</label>
+                        <input type="number" class="form-control-custom" id="costumePrice" placeholder="50000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi *</label>
+                        <textarea class="form-control-custom" id="costumeDescription" placeholder="Jelaskan detail kostum, bahan, aksesori yang termasuk..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Stok Ketersediaan *</label>
+                        <input type="number" class="form-control-custom" id="costumeStock" placeholder="1" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Upload Foto (Max 10) *</label>
+                        <div class="upload-container" onclick="document.getElementById('costumePhotos').click()">
+                            <i class="fas fa-camera"></i>
+                            <p style="color: var(--soft-lilac); margin: 0;">Klik untuk upload foto</p>
+                            <p style="color: #999; font-size: 13px; margin-top: 8px;">PNG atau JPG, maks 10 foto</p>
+                        </div>
+                        <input type="file" id="costumePhotos" accept="image/*" multiple style="display: none;" onchange="previewPhotos(event)">
+                        <div class="preview-grid" id="photoPreview"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary-custom" style="margin-top: 24px;">
+                        <i class="fas fa-check"></i> Simpan Kostum
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Detail Costume Page -->
+        <div class="page" id="detailPage">
+            <div class="detail-header">
+                <button class="back-btn" onclick="navigateTo('homePage')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <img id="detailImage" class="detail-image" src="" alt="">
+            </div>
+            
+            <div class="detail-content" style="padding-bottom: 100px;">
+                <h1 class="detail-title" id="detailTitle"></h1>
+                <p class="detail-character" id="detailCharacter"></p>
+                <div class="detail-price" id="detailPrice"></div>
+                
+                <div class="detail-section">
+                    <h3>Pilih Ukuran</h3>
+                    <div class="size-options" id="sizeOptions">
+                        <!-- Sizes will be added here -->
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>Deskripsi</h3>
+                    <p class="detail-description" id="detailDescription"></p>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>Ketersediaan</h3>
+                    <p class="detail-description" id="detailStock"></p>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>Review & Rating</h3>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <div style="color: #FFD700; font-size: 20px;">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span style="color: var(--soft-lilac); font-weight: 600;">4.5</span>
+                        <span style="color: #999;">(12 ulasan)</span>
+                    </div>
+                    <p class="detail-description">"Kostum sangat bagus! Bahan nyaman dan sesuai ukuran. Recommended!"</p>
+                </div>
+            </div>
+            
+            <div class="detail-actions">
+                <button class="btn-secondary-custom" style="flex: 0 0 auto; width: auto; padding: 14px 24px;" onclick="toggleWishlist()">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button class="btn-primary-custom" onclick="rentNow()">
+                    <i class="fas fa-shopping-cart"></i> Sewa Sekarang
+                </button>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="navigateTo('homePage')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('searchPage')">
+                <i class="fas fa-search"></i>
+                <span>Cari</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('wishlistPage')">
+                <i class="fas fa-heart"></i>
+                <span>Wishlist</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('profilePage')">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+        
+        <!-- Logout Modal -->
+        <div class="modal-overlay" id="logoutModal">
+            <div class="modal-content">
+                <div class="modal-icon">
+                    <i class="fas fa-skull" style="color: var(--pastel-pink);"></i>
+                </div>
+                <h3 class="modal-title">Keluar dari Akun?</h3>
+                <p class="modal-text">Kamu yakin ingin logout dari CosRentify?</p>
+                <div class="modal-actions">
+                    <button class="btn-secondary-custom" onclick="closeModal()">Batal</button>
+                    <button class="btn-primary-custom" onclick="logout()">Ya, Keluar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample costume data
+        let costumes = [
+            {
+                id: 1,
+                name: "Kostum Naruto Shippuden",
+                character: "Naruto Uzumaki",
+                category: "anime",
+                size: ["S", "M", "L", "XL"],
+                price: 75000,
+                description: "Kostum Naruto mode bijuu lengkap dengan jubah hokage. Bahan katun premium, nyaman dipakai seharian. Termasuk: Jubah oranye, headband Konoha, kunai mainan.",
+                stock: 3,
+                image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=400&h=400&fit=crop",
+                available: true,
+                rating: 4.8,
+                reviews: 15
+            },
+            {
+                id: 2,
+                name: "Kostum Genshin Impact",
+                character: "Raiden Shogun",
+                category: "game",
+                size: ["M", "L"],
+                price: 150000,
+                description: "Kostum Raiden Shogun detail tinggi dengan aksesoris lengkap. Bahan satin premium dengan detail bordir. Termasuk: Kimono ungu, obi, pedang mainan, wig.",
+                stock: 1,
+                image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400&h=400&fit=crop",
+                available: true,
+                rating: 5.0,
+                reviews: 8
+            },
+            {
+                id: 3,
+                name: "Kostum Attack on Titan",
+                character: "Survey Corps",
+                category: "anime",
+                size: ["S", "M", "L"],
+                price: 100000,
+                description: "Seragam lengkap Survey Corps dengan ODM gear. Bahan twill berkualitas, detail akurat. Termasuk: Jaket hijau, tali ODM, pedal set, emblem Wings of Freedom.",
+                stock: 2,
+                image: "https://images.unsplash.com/photo-1608889335941-32ac5f2041b9?w=400&h=400&fit=crop",
+                available: true,
+                rating: 4.7,
+                reviews: 20
+            },
+            {
+                id: 4,
+                name: "Kostum Demon Slayer",
+                character: "Tanjiro Kamado",
+                category: "anime",
+                size: ["M", "L", "XL"],
+                price: 85000,
+                description: "Kostum Tanjiro lengkap dengan haori kotak-kotak hitam hijau. Bahan katun jepang, detail printing tajam. Termasuk: Kimono, haori, earrings hanafuda.",
+                stock: 0,
+                image: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=400&h=400&fit=crop",
+                available: false,
+                rating: 4.9,
+                reviews: 25
+            },
+            {
+                id: 5,
+                name: "Kostum Elven Princess",
+                character: "Fantasy Elf",
+                category: "fantasy",
+                size: ["S", "M"],
+                price: 120000,
+                description: "Kostum putri elf dengan dress elegant dan aksesoris mistis. Bahan velvet dan tulle, detail bordir emas. Termasuk: Long dress hijau, mahkota daun, telinga elf.",
+                stock: 2,
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=400&fit=crop",
+                available: true,
+                rating: 4.6,
+                reviews: 10
+            },
+            {
+                id: 6,
+                name: "Kostum Spiderman",
+                character: "Peter Parker",
+                category: "superhero",
+                size: ["M", "L", "XL"],
+                price: 95000,
+                description: "Kostum Spiderman classic dengan pattern web detail. Bahan spandex elastis, nyaman untuk bergerak. Termasuk: Full body suit, mask, web shooter toy.",
+                stock: 4,
+                image: "https://images.unsplash.com/photo-1608889476561-6242cfdbf622?w=400&h=400&fit=crop",
+                available: true,
+                rating: 4.5,
+                reviews: 18
+            }
+        ];
+        
+        let wishlist = [];
+        let currentUser = null;
+        let uploadedPhotos = [];
+        let selectedCostume = null;
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCostumes();
+            setupEventListeners();
+        });
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+            
+            // Add costume form
+            document.getElementById('addCostumeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addCostume();
+            });
+            
+            // Search input
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                searchCostumes(e.target.value);
+            });
+        }
+        
+        // Login function
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showError('emailError');
+                return;
+            }
+            
+            // Simple validation
+            if (!email.includes('@')) {
+                showError('emailError');
+                return;
+            }
+            
+            // Simulate login
+            currentUser = {
+                name: 'Guest User',
+                email: email
+            };
+            
+            showToast('Login berhasil! ✨');
+            setTimeout(() => {
+                navigateTo('homePage');
+            }, 500);
+        }
+        
+        // Logout function
+        function logout() {
+            currentUser = null;
+            closeModal();
+            showToast('Logout berhasil');
+            setTimeout(() => {
+                navigateTo('authPage');
+            }, 500);
+        }
+        
+        // Show logout modal
+        function showLogoutModal() {
+            document.getElementById('logoutModal').classList.add('show');
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('logoutModal').classList.remove('show');
+        }
+        
+        // Show error
+        function showError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.classList.add('show');
+            setTimeout(() => {
+                errorElement.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Navigate between pages
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update bottom nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Highlight correct nav item
+            if (pageId === 'homePage') {
+                document.querySelectorAll('.nav-item')[0].classList.add('active');
+            } else if (pageId === 'searchPage') {
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+            } else if (pageId === 'wishlistPage') {
+                document.querySelectorAll('.nav-item')[2].classList.add('active');
+                renderWishlist();
+            } else if (pageId === 'profilePage') {
+                document.querySelectorAll('.nav-item')[3].classList.add('active');
+            }
+        }
+        
+        // Render costumes
+        function renderCostumes(filter = 'all') {
+            const grid = document.getElementById('costumesGrid');
+            grid.innerHTML = '';
+            
+            let filteredCostumes = costumes;
+            if (filter !== 'all') {
+                filteredCostumes = costumes.filter(c => c.category === filter);
+            }
+            
+            filteredCostumes.forEach(costume => {
+                const card = createCostumeCard(costume);
+                grid.appendChild(card);
+            });
+        }
+        
+        // Create costume card
+        function createCostumeCard(costume) {
+            const div = document.createElement('div');
+            div.className = 'costume-card';
+            div.style.position = 'relative';
+            div.onclick = () => showDetail(costume.id);
+            
+            const isWishlisted = wishlist.includes(costume.id);
+            
+            div.innerHTML = `
+                <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlistItem(${costume.id})">
+                    <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                </button>
+                <span class="costume-badge ${costume.available ? 'badge-available' : 'badge-unavailable'}">
+                    ${costume.available ? 'Tersedia' : 'Habis'}
+                </span>
+                <img src="${costume.image}" alt="${costume.name}" class="costume-image">
+                <div class="costume-info">
+                    <div class="costume-name">${costume.name}</div>
+                    <div class="costume-character">${costume.character}</div>
+                    <div class="costume-price">Rp ${costume.price.toLocaleString('id-ID')}/hari</div>
+                </div>
+            `;
+            
+            return div;
+        }
+        
+        // Filter by category
+        function filterCategory(category) {
+            // Update active pill
+            document.querySelectorAll('.category-pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderCostumes(category);
+        }
+        
+        // Search costumes
+        function searchCostumes(query) {
+            const grid = document.getElementById('costumesGrid');
+            grid.innerHTML = '';
+            
+            const filtered = costumes.filter(c => 
+                c.name.toLowerCase().includes(query.toLowerCase()) ||
+                c.character.toLowerCase().includes(query.toLowerCase()) ||
+                c.category.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            filtered.forEach(costume => {
+                const card = createCostumeCard(costume);
+                grid.appendChild(card);
+            });
+        }
+        
+        // Show costume detail
+        function showDetail(id) {
+            selectedCostume = costumes.find(c => c.id === id);
+            if (!selectedCostume) return;
+            
+            document.getElementById('detailImage').src = selectedCostume.image;
+            document.getElementById('detailTitle').textContent = selectedCostume.name;
+            document.getElementById('detailCharacter').textContent = selectedCostume.character;
+            document.getElementById('detailPrice').textContent = `Rp ${selectedCostume.price.toLocaleString('id-ID')}/hari`;
+            document.getElementById('detailDescription').textContent = selectedCostume.description;
+            document.getElementById('detailStock').textContent = selectedCostume.available ? 
+                `Stok tersedia: ${selectedCostume.stock} pcs` : 'Stok habis';
+            
+            // Render size options
+            const sizeContainer = document.getElementById('sizeOptions');
+            sizeContainer.innerHTML = '';
+            selectedCostume.size.forEach(size => {
+                const btn = document.createElement('button');
+                btn.className = 'size-option';
+                btn.textContent = size;
+                btn.onclick = () => {
+                    document.querySelectorAll('.size-option').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                };
+                sizeContainer.appendChild(btn);
+            });
+            
+            navigateTo('detailPage');
+        }
+        
+        // Toggle wishlist item
+        function toggleWishlistItem(id) {
+            const index = wishlist.indexOf(id);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showToast('Dihapus dari wishlist 💔');
+            } else {
+                wishlist.push(id);
+                showToast('Ditambahkan ke wishlist ❤️');
+            }
+            renderCostumes();
+        }
+        
+        // Toggle wishlist from detail page
+        function toggleWishlist() {
+            if (!selectedCostume) return;
+            toggleWishlistItem(selectedCostume.id);
+        }
+        
+        // Render wishlist
+        function renderWishlist() {
+            const grid = document.getElementById('wishlistGrid');
+            const emptyState = document.getElementById('emptyWishlist');
+            
+            if (wishlist.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+            grid.innerHTML = '';
+            
+            const wishlistCostumes = costumes.filter(c => wishlist.includes(c.id));
+            wishlistCostumes.forEach(costume => {
+                const card = createCostumeCard(costume);
+                grid.appendChild(card);
+            });
+        }
+        
+        // Preview photos
+        function previewPhotos(event) {
+            const files = Array.from(event.target.files);
+            const preview = document.getElementById('photoPreview');
+            
+            if (uploadedPhotos.length + files.length > 10) {
+                showToast('Maksimal 10 foto!');
+                return;
+            }
+            
+            files.forEach(file => {
+                if (uploadedPhotos.length >= 10) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhotos.push(e.target.result);
+                    
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <button type="button" class="remove-btn" onclick="removePhoto(${uploadedPhotos.length - 1})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    preview.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Remove photo
+        function removePhoto(index) {
+            uploadedPhotos.splice(index, 1);
+            const preview = document.getElementById('photoPreview');
+            preview.innerHTML = '';
+            
+            uploadedPhotos.forEach((photo, i) => {
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                div.innerHTML = `
+                    <img src="${photo}" alt="Preview">
+                    <button type="button" class="remove-btn" onclick="removePhoto(${i})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                preview.appendChild(div);
+            });
+        }
+        
+        // Add costume
+        function addCostume() {
+            const name = document.getElementById('costumeName').value;
+            const character = document.getElementById('costumeCharacter').value;
+            const category = document.getElementById('costumeCategory').value;
+            const size = document.getElementById('costumeSize').value;
+            const price = parseInt(document.getElementById('costumePrice').value);
+            const description = document.getElementById('costumeDescription').value;
+            const stock = parseInt(document.getElementById('costumeStock').value);
+            
+            if (!name || !category || !size || !price || !description || stock < 0) {
+                showToast('Mohon lengkapi semua field!');
+                return;
+            }
+            
+            if (uploadedPhotos.length === 0) {
+                showToast('Upload minimal 1 foto!');
+                return;
+            }
+            
+            const newCostume = {
+                id: costumes.length + 1,
+                name: name,
+                character: character || 'Original Character',
+                category: category,
+                size: [size],
+                price: price,
+                description: description,
+                stock: stock,
+                image: uploadedPhotos[0],
+                available: stock > 0,
+                rating: 0,
+                reviews: 0
+            };
+            
+            costumes.unshift(newCostume);
+            
+            // Reset form
+            document.getElementById('addCostumeForm').reset();
+            document.getElementById('photoPreview').innerHTML = '';
+            uploadedPhotos = [];
+            
+            showToast('Kostum berhasil ditambahkan! ✨');
+            setTimeout(() => {
+                navigateTo('homePage');
+                renderCostumes();
+            }, 1000);
+        }
+        
+        // Rent now
+        function rentNow() {
+            if (!selectedCostume) return;
+            
+            if (!selectedCostume.available) {
+                showToast('Kostum tidak tersedia');
+                return;
+            }
+            
+            const selectedSize = document.querySelector('.size-option.selected');
+            if (!selectedSize) {
+                showToast('Pilih ukuran terlebih dahulu!');
+                return;
+            }
+            
+            showToast('Memproses pemesanan... 🎭');
+            
+            setTimeout(() => {
+                showRentModal();
+            }, 1000);
+        }
+        
+        // Show rent modal
+        function showRentModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay show';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-icon">
+                        <i class="fas fa-calendar-alt" style="color: var(--soft-lilac);"></i>
+                    </div>
+                    <h3 class="modal-title">Pilih Tanggal Sewa</h3>
+                    <p class="modal-text">Fitur booking lengkap segera hadir!</p>
+                    <div style="margin: 20px 0;">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Mulai</label>
+                            <input type="date" class="form-control-custom" id="rentStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Durasi (hari)</label>
+                            <input type="number" class="form-control-custom" id="rentDuration" value="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Metode Pengambilan</label>
+                            <select class="form-control-custom">
+                                <option>Ambil Sendiri</option>
+                                <option>Dikirim ke Alamat</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-secondary-custom" onclick="this.closest('.modal-overlay').remove()">Batal</button>
+                        <button class="btn-primary-custom" onclick="confirmRent()">Lanjut Bayar</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        // Confirm rent
+        function confirmRent() {
+            document.querySelector('.modal-overlay').remove();
+            
+            const paymentModal = document.createElement('div');
+            paymentModal.className = 'modal-overlay show';
+            paymentModal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-icon">
+                        <i class="fas fa-credit-card" style="color: var(--soft-lilac);"></i>
+                    </div>
+                    <h3 class="modal-title">Pilih Metode Pembayaran</h3>
+                    <div style="margin: 20px 0;">
+                        <div class="form-group">
+                            <select class="form-control-custom">
+                                <option>QRIS</option>
+                                <option>GoPay</option>
+                                <option>OVO</option>
+                                <option>Dana</option>
+                                <option>Transfer Bank</option>
+                            </select>
+                        </div>
+                        <div style="padding: 16px; background: rgba(195, 164, 255, 0.1); border-radius: 12px; margin-top: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #999;">Total Sewa:</span>
+                                <span style="color: var(--soft-lilac); font-weight: 600;">Rp ${selectedCostume ? selectedCostume.price.toLocaleString('id-ID') : '0'}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #999;">Biaya Admin:</span>
+                                <span style="color: var(--soft-lilac); font-weight: 600;">Rp 2.500</span>
+                            </div>
+                            <hr style="border-color: rgba(195, 164, 255, 0.2); margin: 12px 0;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--moon-white); font-weight: 600;">Total:</span>
+                                <span style="color: var(--soft-lilac); font-weight: 700; font-size: 18px;">Rp ${selectedCostume ? (selectedCostume.price + 2500).toLocaleString('id-ID') : '0'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-secondary-custom" onclick="this.closest('.modal-overlay').remove()">Batal</button>
+                        <button class="btn-primary-custom" onclick="processPayment()">Bayar Sekarang</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(paymentModal);
+        }
+        
+        // Process payment
+        function processPayment() {
+            document.querySelector('.modal-overlay').remove();
+            
+            showToast('Memproses pembayaran...');
+            
+            setTimeout(() => {
+                const successModal = document.createElement('div');
+                successModal.className = 'modal-overlay show';
+                successModal.innerHTML = `
+                    <div class="modal-content">
+                        <div class="modal-icon">
+                            <i class="fas fa-check-circle" style="color: var(--soft-lilac);"></i>
+                        </div>
+                        <h3 class="modal-title">Pembayaran Berhasil! 🎉</h3>
+                        <p class="modal-text">Pesanan kamu sedang diproses. Cek status pesanan di menu profil.</p>
+                        <div style="margin: 20px 0; padding: 16px; background: rgba(195, 164, 255, 0.1); border-radius: 12px;">
+                            <p style="color: #999; font-size: 13px; margin-bottom: 4px;">Nomor Pesanan:</p>
+                            <p style="color: var(--soft-lilac); font-weight: 700; font-size: 18px; margin: 0;">#COS${Math.floor(Math.random() * 100000)}</p>
+                        </div>
+                        <button class="btn-primary-custom" onclick="this.closest('.modal-overlay').remove(); navigateTo('homePage')">Kembali ke Home</button>
+                    </div>
+                `;
+                document.body.appendChild(successModal);
+                
+                // Add confetti effect
+                createConfetti();
+            }, 2000);
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#C3A4FF', '#FFB1CE', '#F8F8FA'];
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.transition = 'all 3s ease-out';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.style.top = '100vh';
+                        confetti.style.opacity = '0';
+                        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+        
+        // Close modal on outside click
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.remove();
+            }
+        });
+        
+        // Service Worker Registration (for offline capability)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
